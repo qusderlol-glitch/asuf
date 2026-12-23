@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asuf Games</title>
+<link rel="icon" href="img/icons/asuf.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="img/icons/asuf.png" alt="" width="40" height="40"><span>ASUF<small>GAMES</small></span></a><nav><a href="index.html#games">Все игры</a><a href="index.html#launcher">Лаунчер</a></nav></div></header>
+<main id="game"></main>
+<footer><div class="wrap"><span>© 2026 qusderlol-glitch</span><a href="index.html">Все игры</a><a href="https://discord.gg/cMPtrEpt4u">Discord</a></div></footer>
+<script src="site.js"></script>
+<script>
+// the page of any game in games.json: game.html?id=firelab
+GAMES.then(games => {
+  const g = games.find(x => x.id === new URLSearchParams(location.search).get('id')); if (!g) { location.replace('index.html'); return; } if (g.page && !g.page.startsWith('game.html')) { location.replace(g.page); return; }
+  const main = document.getElementById('game'), art = el('div', 'art on'), pic = new Image(), words = el('div'), stage = el('div', 'stage'), wrap = el('div', 'wrap'), btns = el('div', 'btns');
+  document.title = g.name; document.querySelector('link[rel=icon]').href = `img/icons/${g.id}.png`; document.body.style.setProperty('--tone', g.accent); pic.alt = ''; pic.src = `img/games/${g.id}.jpg`; art.append(pic); btns.append(...ways(g));
+  if (g.age) words.append(el('span', 'age', g.age + '+')); words.append(el('h1', g.name.length > 14 ? 'long' : '', g.name), el('p', 'tag', g.tag), el('p', 'text', g.text), btns); wrap.append(words); stage.append(art, wrap); main.append(stage);
+  const part = title => { const s = el('section'), w = el('div', 'wrap'); w.append(el('h2', '', title)); s.append(w); main.append(s); return w; };
+  if (g.shots) { const b = el('div', 'shots'); for (let i = 1; i <= g.shots; ++i) { const k = el('button'), im = new Image(); k.type = 'button'; im.alt = 'Снимок из игры ' + i; im.src = `img/games/${g.id}_${i}.jpg`; k.append(im); b.append(k); } part('Как это выглядит').append(b); zoom(); }
+  const keys = el('div', 'keys'); g.keys.forEach(([k, t]) => { const r = el('div'), c = el('span'); k.split('|').forEach(x => c.append(el('kbd', '', x))); r.append(c, el('span', '', t)); keys.append(r); }); part('Управление').append(keys); tips(g, part('Советы'));
+});
+</script>
+</body>
+</html>
