@@ -87,8 +87,7 @@ footer { padding: 36px 0 50px; color: var(--dim); font-size: 14px; border-top: 1
     <div class="sub">ГОРОД, ГДЕ ТЫ — АДМИН</div>
     <p class="lead">Город-песочница, где ты — Аюми, админ и разработчик города. Строй дома и школы, следи за сотнями жителей, лови преступников и правь миром с ноутбука через Ayumi OS.</p>
     <div class="btns">
-      <a class="btn" id="dl-zip" href="https://github.com/qusderlol-glitch/ayumi-admin-city/releases/latest">Скачать игру<small>игра целиком, без установки</small></a>
-      <a class="btn ghost" id="dl-launcher" href="https://github.com/qusderlol-glitch/asuf/releases/latest">Скачать лаунчер<small>сам поставит и обновит, внутри советы</small></a>
+      <a class="btn" id="dl-launcher" href="https://github.com/qusderlol-glitch/asuf/releases/latest/download/AsufLauncher.exe">Скачать лаунчер<small>сам поставит и обновит игру, внутри советы</small></a>
     </div>
     <div class="ver" id="ver">Бесплатно · Windows 10/11 (64 бит)</div>
   </div>
@@ -122,8 +121,8 @@ footer { padding: 36px 0 50px; color: var(--dim); font-size: 14px; border-top: 1
 <section id="install"><div class="wrap">
   <h2>Как <span>скачать</span></h2>
   <div class="steps">
-    <div class="card"><h3>Скачай лаунчер</h3><p>Кнопка «Скачать лаунчер» сохранит файл <b>AyumicaLauncher.exe</b>. Хочешь без него? Возьми «Скачать игру», распакуй архив и запусти <b>AdminCity.exe</b>.</p></div>
-    <div class="card"><h3>Запусти и нажми «Установить»</h3><p>Лаунчер скачает игру (~300 МБ), проверит контрольную сумму и распакует её. Ничего не устанавливается в систему.</p></div>
+    <div class="card"><h3>Скачай лаунчер</h3><p>Кнопка «Скачать лаунчер» сохранит файл <b>AsufLauncher.exe</b>. Игра ставится только из него.</p></div>
+    <div class="card"><h3>Выбери Ayumica и нажми «Установить»</h3><p>Лаунчер скачает игру (~300 МБ), проверит контрольную сумму и распакует её. Ничего не устанавливается в систему.</p></div>
     <div class="card"><h3>Играй</h3><p>Кнопка «Играть». Когда выйдет обновление, лаунчер сам предложит «Обновить», сохранения останутся.</p></div>
   </div>
   <div class="note"><b>Окно «Windows защитила ваш компьютер».</b> Оно появляется у новых программ без платной цифровой подписи, это не значит, что в файле вирус. Нажми «Подробнее» → «Выполнить в любом случае». Скачивай игру только по ссылкам с этой страницы.</div>
@@ -165,16 +164,10 @@ footer { padding: 36px 0 50px; color: var(--dim); font-size: 14px; border-top: 1
 
 <div id="zoom"><img alt=""></div>
 <script>
-// the launcher stands in the releases of the common site
-fetch('https://api.github.com/repos/qusderlol-glitch/asuf/releases/latest').then(r => r.json()).then(rel => { const f = (rel.assets || []).find(a => a.name === 'AyumicaLauncher.exe'); if (f) document.getElementById('dl-launcher').href = f.browser_download_url; }).catch(() => {});
-// the newest release: direct links to its files and its list of changes
+// the newest release: its number and its list of changes
 fetch('https://api.github.com/repos/qusderlol-glitch/ayumi-admin-city/releases/latest')
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(rel => {
-    for (const a of rel.assets || []) {
-      const mb = Math.round(a.size / 1048576);
-      if (a.name.endsWith('.zip')) { const z = document.getElementById('dl-zip'); z.href = a.browser_download_url; z.querySelector('small').textContent = 'игра целиком, ' + mb + ' МБ, без установки'; }
-    }
     document.getElementById('ver').textContent = 'Версия ' + rel.tag_name + ' · бесплатно · Windows 10/11 (64 бит)';
     document.getElementById('news-title').textContent = rel.name;
     const items = (rel.body || '').split('\n').filter(l => l.trim().startsWith('-')).map(l => l.trim().slice(1).trim());
@@ -184,8 +177,7 @@ fetch('https://api.github.com/repos/qusderlol-glitch/ayumi-admin-city/releases/l
   .catch(st => {
     // 404: the owner closed downloads (every release is hidden)
     if (st === 404) {
-      for (const id of ['dl-launcher', 'dl-zip']) { const b = document.getElementById(id); b.classList.add('off'); b.removeAttribute('href'); b.querySelector('small').textContent = 'скачивание временно закрыто'; }
-      document.getElementById('ver').textContent = 'Скачивание временно закрыто. Загляни позже.';
+      document.getElementById('ver').textContent = 'Скачивание игры временно закрыто. Загляни позже.';
     }
     document.getElementById('news-list').innerHTML = '<li>Список изменений — на странице релиза.</li>';
   });
